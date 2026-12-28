@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101016">
+  <title>Кулисы — новогодняя афиша Ростова-на-Дону</title>
+  <meta name="description" content="Что посмотреть в Ростове-на-Дону с 31 декабря 2026 по 10 января 2027. Театры, джаз, концерты, шоу и стендап. Расписание, цены и билеты.">
+  <meta property="og:title" content="Кулисы — каникулы в Ростове-на-Дону">
+  <meta property="og:description" content="32 события с 31 декабря по 10 января. Выберите день, найдите спектакль или концерт и соберите свой список.">
+  <meta property="og:image" content="https://vavik1600.github.io/rostov-afisha/assets/ballet.webp">
+  <link rel="icon" href="assets/sign.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ballet.webp" as="image">
+  <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/prata.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="events.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#afisha">К афише</a>
+  <header class="wrap">
+    <a class="logo" href="./" aria-label="Кулисы, на главную"><img src="assets/sign.svg" alt="" width="38" height="38">Кулисы</a>
+    <div class="city"><i data-icon="pin"></i>Ростов-на-Дону</div>
+    <div class="search-wrap"><i data-icon="search"></i><input id="query" type="search" aria-label="Поиск по афише" placeholder="Поиск по афише" autocomplete="off"><kbd>/</kbd><button class="round" id="clear" hidden aria-label="Очистить поиск" data-icon="close"></button></div>
+    <button class="round mobile" id="find" aria-label="Поиск по афише" data-icon="search" aria-expanded="false"></button>
+    <button id="saved" aria-pressed="false" aria-label="Мой список"><i data-icon="bookmark"></i><span>Мой список</span><b hidden>0</b></button>
+  </header>
+  <main class="wrap">
+    <section id="hero" aria-roledescription="карусель" aria-label="Главные события" tabindex="0">
+      <div id="layers" aria-hidden="true"></div>
+      <div class="feature">
+        <div class="info" id="featureInfo">
+          <div class="eyeline"><i data-icon="spark"></i><span id="featureGenre"></span><span id="rating"></span></div>
+          <div class="titlebox"><h2 id="featureTitle"></h2></div>
+          <div class="meta"><span><i data-icon="calendar"></i><span id="featureDate"></span></span><span><i data-icon="pin"></i><span id="featurePlace"></span></span></div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="choose"><i data-icon="ticket"></i><span></span></button>
+          <button class="save round" id="heroSave"></button>
+        </div>
+      </div>
+      <div id="dots" aria-label="Выбрать событие" role="group"></div>
+      <div class="nav"><button class="round glass" data-icon="left" id="prev" aria-label="Предыдущее событие"></button><button class="round glass" data-icon="right" id="next" aria-label="Следующее событие"></button></div>
+      <span class="sr" id="now" aria-live="polite"></span>
+    </section>
+    <section id="afisha" aria-labelledby="heading">
+      <div class="section-top">
+        <h1 id="heading">Афиша на каникулы</h1>
+        <button id="calendar" aria-haspopup="dialog"><i data-icon="calendar"></i><span>31 дек — 10 янв</span><i data-icon="down"></i></button>
+      </div>
+      <div class="toolbar">
+        <div id="genres" role="group" aria-label="Жанры"></div>
+        <div class="tools">
+          <label class="picker" id="orderLabel"><i data-icon="sort"></i><span>Рекомендуем</span><i data-icon="down"></i>
+            <select id="sort" aria-label="Порядок событий">
+              <option value="pick">Рекомендуем</option><option value="date">По дате</option><option value="price">Сначала дешевле</option>
+            </select>
+          </label>
+          <button id="filters" aria-haspopup="dialog"><i data-icon="sliders"></i><span>Фильтры</span><b hidden></b></button>
+        </div>
+      </div>
+      <div id="applied" hidden></div>
+      <div id="count" aria-live="polite" class="sr"></div>
+      <div id="cards"></div>
+      <div id="empty" hidden><i data-icon="spark"></i><h2></h2><p></p><button id="reset" class="primary"></button></div>
+    </section>
+    <noscript>Чтобы открыть афишу, включите JavaScript в браузере.</noscript>
+  </main>
+  <footer class="wrap">
+    <div><strong>Ростов-на-Дону</strong> <span>31 декабря 2026 — 10 января 2027</span></div>
+    <p>Цены и расписание проверены 28 декабря 2026 года. Время местное. Наличие мест и итоговую стоимость показывают билетные площадки. Обложки созданы с помощью ИИ.</p>
+    <button id="up">Наверх <i data-icon="up"></i></button>
+  </footer>
+  <dialog id="dates" aria-labelledby="datesTitle" class="panel">
+    <button class="close round" data-icon="close" aria-label="Закрыть"></button>
+    <h2 id="datesTitle">Когда пойдём?</h2>
+    <p>31 декабря 2026 — 10 января 2027</p>
+    <div class="days" id="days"></div>
+    <button id="allDays" class="primary">Все даты</button>
+  </dialog>
+  <dialog id="options" aria-labelledby="optTitle" class="panel">
+    <button class="close round" data-icon="close" aria-label="Закрыть"></button>
+    <h2 id="optTitle">Фильтры</h2>
+    <form id="filtersForm">
+      <label>Стоимость билета<select id="budget"><option value="0">Любая</option><option value="1000">До 1 000 ₽</option><option value="1500">До 1 500 ₽</option><option value="2000">До 2 000 ₽</option><option value="3000">До 3 000 ₽</option><option value="5000">До 5 000 ₽</option></select></label>
+      <label>Время начала<select id="time"><option value="all">Любое</option><option value="day">Днём, до 18:00</option><option value="eve">Вечером, с 18:00</option></select></label>
+      <label>Площадка<select id="venue"><option value="">Любая</option></select></label>
+      <label class="mobile-sort">Сортировка<select id="sortMobile" aria-label="Сортировка"></select></label>
+      <div class="form-buttons"><button type="button" id="defaults">Сбросить</button><button type="submit" class="primary">Применить</button></div>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="eventTitle">
+    <div class="scroll"><div class="cover"><img alt="" id="cover"><div class="detail-tools"><button class="round glass" id="copy" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-icon="share"></button><button class="save round glass" id="detailSave"></button><button class="close round glass" data-icon="close" aria-label="Закрыть" autofocus></button></div></div>
+      <div class="detail-body">
+        <div id="type"></div><h2 id="eventTitle"></h2><p id="desc"></p>
+        <a class="location" id="map" target="_blank" rel="noopener noreferrer"><i data-icon="pin"></i><span><strong></strong><small></small></span><i data-icon="external"></i></a>
+        <h3 id="timesTitle">Сеансы</h3>
+        <div id="sessions"></div>
+        <button id="more" hidden>Все сеансы</button>
+        <div class="disclaimer">Цены на 28 декабря. Выберите тот же сеанс на сайте продавца, чтобы проверить места и купить билеты.</div>
+      </div>
+    </div>
+    <div class="buy"><div id="additional"></div><a id="buy" target="_blank" rel="noopener noreferrer" class="primary">К билетам <i data-icon="external"></i></a></div>
+    <span id="popupMsg" role="status" hidden></span>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
